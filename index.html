@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>안녕하세요</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      color: #222222;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 15vw, 12rem);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>안녕하세요</h1>
+<script id="duon-protect">
+(function () {
+  var s = document.createElement('style');
+  s.textContent = 'body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}img{-webkit-user-drag:none}input,textarea,[contenteditable],.allow-copy,.allow-copy *{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}';
+  document.head.appendChild(s);
+  var MSG = '이 자료는 저작권이 보호되는 저작물입니다. 무단 복제를 금합니다.';
+  function isField(t) {
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    if (!t) return false;
+    return t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable || !!(t.closest && t.closest('.allow-copy'));
+  }
+  document.addEventListener('copy', function (e) {
+    if (isField(e.target)) return;
+    e.preventDefault();
+    if (e.clipboardData) e.clipboardData.setData('text/plain', MSG);
+  });
+  document.addEventListener('cut', function (e) { if (!isField(e.target)) e.preventDefault(); });
+  document.addEventListener('contextmenu', function (e) { if (!isField(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (!isField(e.target)) e.preventDefault(); });
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['u', 's', 'p'].indexOf(k) > -1) e.preventDefault();
+    if (e.key === 'F12') e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
